@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.Flow
 import me.ash.reader.domain.model.article.Article
 import me.ash.reader.domain.model.article.ArticleMeta
 import me.ash.reader.domain.model.article.ArticleWithFeed
+import me.ash.reader.domain.model.backup.ArticleBackupProjection
 import me.ash.reader.domain.model.feed.Feed
 import me.ash.reader.domain.model.feed.ImportantNum
 import java.util.Date
@@ -889,6 +890,61 @@ interface ArticleDao {
         """
     )
     fun queryLatestUnreadArticleFlow(accountId: Int, limit: Int): Flow<List<ArticleWithFeed>>
+
+    @Query(
+        """
+        SELECT
+            f.url AS feedUrl,
+            a.link AS articleLink,
+            a.title AS title,
+            a.isUnread AS isUnread,
+            a.isStarred AS isStarred,
+            a.isReadLater AS isReadLater,
+            a.updateAt AS updateAt
+        FROM article AS a
+        INNER JOIN feed AS f ON f.id = a.feedId
+        WHERE a.accountId = :accountId
+        AND (a.isUnread = 0 OR a.isStarred = 1 OR a.isReadLater = 1)
+        """
+    )
+    suspend fun queryBackupArticleStates(accountId: Int): List<ArticleBackupProjection>
+
+    @Query(
+        """
+        SELECT a.id
+        FROM article AS a
+        INNER JOIN feed AS f ON f.id = a.feedId
+        WHERE a.accountId = :accountId
+        AND f.url = :feedUrl
+        AND a.link = :articleLink
+        LIMIT 1
+        """
+    )
+    suspend fun queryArticleIdByFeedUrlAndLink(
+        accountId: Int,
+        feedUrl: String,
+        articleLink: String,
+    ): String?
+
+    @Query(
+        """
+        UPDATE article
+        SET isUnread = :isUnread,
+            isStarred = :isStarred,
+            isReadLater = :isReadLater,
+            updateAt = :updateAt
+        WHERE accountId = :accountId
+        AND id = :articleId
+        """
+    )
+    suspend fun restoreArticleState(
+        accountId: Int,
+        articleId: String,
+        isUnread: Boolean,
+        isStarred: Boolean,
+        isReadLater: Boolean,
+        updateAt: Date?,
+    ): Int
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(vararg article: Article)

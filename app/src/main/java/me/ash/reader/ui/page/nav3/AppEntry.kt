@@ -36,6 +36,7 @@ import me.ash.reader.ui.page.settings.SettingsPage
 import me.ash.reader.ui.page.settings.accounts.AccountDetailsPage
 import me.ash.reader.ui.page.settings.accounts.AccountViewModel
 import me.ash.reader.ui.page.settings.accounts.AccountsPage
+import me.ash.reader.ui.page.settings.backup.BackupPage
 import me.ash.reader.ui.page.settings.accounts.AddAccountsPage
 import me.ash.reader.ui.page.settings.color.ColorAndStylePage
 import me.ash.reader.ui.page.settings.color.DarkThemePage
@@ -181,6 +182,7 @@ fun AppEntry(backStack: NavBackStack<NavKey>) {
                             SettingsPage(
                                 onBack = onBack,
                                 navigateToAccounts = { backStack.add(Route.Accounts) },
+                                navigateToBackup = { backStack.add(Route.Backup) },
                                 navigateToColorAndStyle = { backStack.add(Route.ColorAndStyle) },
                                 navigateToInteraction = { backStack.add(Route.Interaction) },
                                 navigateToLanguages = { backStack.add(Route.Languages) },
@@ -190,6 +192,7 @@ fun AppEntry(backStack: NavBackStack<NavKey>) {
                                 navigateToTipsAndSupport = { backStack.add(Route.TipsAndSupport) },
                             )
                         }
+                    Route.Backup -> NavEntry(key) { BackupPage(onBack = onBack) }
                     Route.Accounts ->
                         NavEntry(key) {
                             AccountsPage(

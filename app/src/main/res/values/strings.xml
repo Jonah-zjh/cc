@@ -386,4 +386,28 @@
     <string name="parse_full_content_desc">Fetch full articles from webpages</string>
     <string name="enable">Enable</string>
     <string name="disable">Disable</string>
+
+    <string name="account_backup">Account backup</string>
+    <string name="account_backup_desc">Export or restore feeds and article states</string>
+    <string name="settings_backup_title">Account backup</string>
+    <string name="settings_backup_desc">Groups, feeds and reading state</string>
+    <string name="backup_scope_title">What is included</string>
+    <string name="backup_scope_desc">Groups, feeds, starred/read/later states and app preferences. Passwords and article bodies are not included.</string>
+    <string name="backup_current_account">Current account</string>
+    <string name="backup_summary">%1$s ? %2$d groups ? %3$d feeds ? %4$d article states</string>
+    <string name="export_account_backup">Export account backup</string>
+    <string name="export_account_backup_desc">Create a portable JSON file</string>
+    <string name="restore_account_backup">Restore account backup</string>
+    <string name="restore_account_backup_desc">Merge a backup into the current local account</string>
+    <string name="backup_export_ready">Backup file is ready</string>
+    <string name="backup_failed">Backup failed: %1$s</string>
+    <string name="backup_invalid_file">Invalid backup: %1$s</string>
+    <string name="backup_import_success">Restore complete: +%1$d groups, +%2$d feeds, %3$d states restored, %4$d unmatched</string>
+    <string name="backup_restore_summary">Source: %1$s
+Exported: %2$s
+Groups: %3$d
+Feeds: %4$d
+Article states: %5$d</string>
+    <string name="backup_restore_merge_notice">Existing data will be merged. Feeds with the same URL are reused.</string>
+    <string name="backup_restore_preferences">Also restore app preferences</string>
 </resources>

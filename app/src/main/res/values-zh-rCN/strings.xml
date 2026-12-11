@@ -350,4 +350,24 @@
     <string name="parse_full_content_desc">从网页获取完整内容</string>
     <string name="enable">启用</string>
     <string name="disable">停用</string>
+
+    <string name="account_backup">账户备份</string>
+    <string name="account_backup_desc">导出或恢复订阅源与文章状态</string>
+    <string name="settings_backup_title">账户备份</string>
+    <string name="settings_backup_desc">分组、订阅源与阅读状态</string>
+    <string name="backup_scope_title">备份内容</string>
+    <string name="backup_scope_desc">包含分组、订阅源、收藏/已读/稍后读状态和应用偏好；不包含密码与文章正文。</string>
+    <string name="backup_current_account">当前账户</string>
+    <string name="backup_summary">%1$s · %2$d 个分组 · %3$d 个订阅源 · %4$d 条文章状态</string>
+    <string name="export_account_backup">导出账户备份</string>
+    <string name="export_account_backup_desc">生成可移植的 JSON 文件</string>
+    <string name="restore_account_backup">恢复账户备份</string>
+    <string name="restore_account_backup_desc">将备份合并到当前本地账户</string>
+    <string name="backup_export_ready">备份文件已生成</string>
+    <string name="backup_failed">备份失败：%1$s</string>
+    <string name="backup_invalid_file">备份文件无效：%1$s</string>
+    <string name="backup_import_success">恢复完成：新增 %1$d 个分组、%2$d 个订阅源，恢复 %3$d 条状态，%4$d 条未匹配</string>
+    <string name="backup_restore_summary">来源：%1$s\n导出时间：%2$s\n分组：%3$d\n订阅源：%4$d\n文章状态：%5$d</string>
+    <string name="backup_restore_merge_notice">将与现有数据合并；相同 URL 的订阅源会被复用。</string>
+    <string name="backup_restore_preferences">同时恢复应用偏好</string>
 </resources>
